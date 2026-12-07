@@ -1,0 +1,66 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Game Center",
+  "version": "1.0.0",
+  "identifier": "com.gamecenter.app",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Game Center",
+        "width": 1200,
+        "height": 720,
+        "minWidth": 900,
+        "minHeight": 600,
+        "center": true,
+        "resizable": true,
+        "fullscreen": false,
+        "decorations": false,
+        "transparent": false,
+        "visible": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: asset:; font-src 'self' data:; connect-src 'self' ws://localhost:1421;",
+      "assetProtocol": {
+        "enable": true,
+        "scope": [
+          "$PROGRAMFILES/Steam/steamapps/common/**/*.{png,jpg,jpeg,webp,ico,svg}",
+          "$PROGRAMFILES(X86)/Steam/steamapps/common/**/*.{png,jpg,jpeg,webp,ico,svg}",
+          "$LOCALAPPDATA/EpicGamesLauncher/**/*.{png,jpg,jpeg,webp,ico,svg}",
+          "$LOCALAPPDATA/Electronic Arts/EA Desktop/Installed Games/**/*.{png,jpg,jpeg,webp,ico,svg}",
+          "$LOCALAPPDATA/Ubisoft Game Launcher/games/**/*.{png,jpg,jpeg,webp,ico,svg}",
+          "$LOCALAPPDATA/Battle.net/**/*.{png,jpg,jpeg,webp,ico,svg}",
+          "$PROGRAMFILES/WindowsApps/**/*.{png,jpg,jpeg,webp,ico,svg}",
+          "$PROGRAMFILES(X86)/WindowsApps/**/*.{png,jpg,jpeg,webp,ico,svg}",
+          "$USERPROFILE/Games/**/*.{png,jpg,jpeg,webp,ico,svg}",
+          "C:/Games/**/*.{png,jpg,jpeg,webp,ico,svg}",
+          "D:/Games/**/*.{png,jpg,jpeg,webp,ico,svg}",
+          "E:/Games/**/*.{png,jpg,jpeg,webp,ico,svg}"
+        ]
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["msi", "nsis"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "nsis": {
+        "installerIcon": "icons/icon.ico"
+      }
+    }
+  },
+  "plugins": {}
+}
